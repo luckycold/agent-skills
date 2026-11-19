@@ -60,6 +60,10 @@ See [references/backup-health.md](references/backup-health.md) for commands and 
 
 When backups run at inconsistent speeds, or you need to pick a PBS target disk, follow [references/storage-speed.md](references/storage-speed.md): identify SMR, QLC, and aging disks; run the capped `scripts/fio-chunk-test.sh` (2 GiB, self-deleting, only on pools with plenty of free space); run read-only raw tests on unused disks; and run a socket throughput test for the network. PBS writes only new chunks, so speed swings track the datastore disks, not the source.
 
+## Security sweep
+
+To check whether an attacker reached a lab host, run the read-only `scripts/security-sweep.sh` on each host and follow [references/security-sweep.md](references/security-sweep.md) (run order, platform-specific checks, known benign results).
+
 ## Drive and port audit
 
 For a read-only drive health/speed/port audit across hosts, run `scripts/drive-inventory.sh` and follow [references/drive-audit.md](references/drive-audit.md) (classification rules, slot-occupancy and port-sharing gotchas, report format).
