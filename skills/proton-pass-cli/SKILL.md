@@ -52,6 +52,8 @@ When Proton Pass backs SSH or Git signing, inspect the existing user login monit
 
 Use the configured Proton Pass socket for `SSH_AUTH_SOCK`. A socket file can outlive its process; require `ssh-add -l` to list identities before treating the agent as ready. Verify SSH authentication and the resulting commit signature after recovery. Keep shells pointed at the configured socket while the service starts so they can use it once ready.
 
+If the monitor log says the stored token is `invalid, expired or has been deleted`, it is a server rejection, not a stale session: restarting the service or rebooting does not help. Only Luke can fix it, through the monitor's own "Run web login" (or "Store PAT") notification. After he signs in, restart the monitor service; otherwise it waits out its one-hour retry. Then require `ssh-add -l` again.
+
 ## Native export schema
 
 When a native ZIP/JSON archive has to be validated, use the commit-pinned schema in [native export schema](references/native-export-schema.md). Vault IDs, item IDs, and pin state are not restored. Passkey objects stay opaque.
