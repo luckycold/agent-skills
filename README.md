@@ -30,6 +30,7 @@ Generic Proton Pass CLI instructions are not stored here. `pass-cli agent instru
 - `native-desktop-temporary`
 - `ntfy-ops`
 - `personal-skill-maintenance`
+- `proactive-sign-in` — always log in proactively for a pure pre-login state on Luke's own secured machines; ask first only when activating the credential itself triggers writes or side effects
 - `proton-pass-cli` — Luke-specific Pass CLI facts; generic usage comes from `pass-cli agent instructions`
 - `proxmox-homelab`
 - `steam-frame-linux-networking`
